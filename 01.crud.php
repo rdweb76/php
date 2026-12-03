@@ -1,9 +1,16 @@
             <!-- 01.  connection -->
- <?php 
-    $conn = mysqli_connect("localhost","root","","crud") or die("connection Failed")
-    
- 
- ?>
+<?php
+if ($_SERVER['HTTP_HOST'] == 'localhost') {
+    $connection = mysqli_connect('localhost', 'root', '', 'crud');
+} else {
+    $connection = mysqli_connect(
+        'sql304.infinityfree.com',
+        'if0_43602574',
+        'YOUR_VPANEL_PASSWORD',
+        'if0_43602574_crud'
+    );
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -53,7 +60,7 @@ if(isset($_POST['save'])){
 
         // 04.  Dava save karana
 
-    $data = mysqli_query($conn,$query);
+    $data = mysqli_query($connection,$query);
     
 
         // 05. Check Data save or not

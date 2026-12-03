@@ -1,7 +1,18 @@
 <?php 
-        // connection
+       
     // mysqli_report(MYSQLI_REPORT_OFF);
-    $connection = mysqli_connect('sql304.infinityfree.com','if0_43602574','TSl6mqnze8gp4','if0_43602574_crud' ) or die("<h1 style='color:red;'>Query Not Connect.</h1>")
+    
+if ($_SERVER['HTTP_HOST'] == 'localhost') {
+    $connection = mysqli_connect('localhost', 'root', '', 'crud');
+} else {
+    $connection = mysqli_connect(
+        'sql304.infinityfree.com',
+        'if0_43602574',
+        'YOUR_VPANEL_PASSWORD',
+        'if0_43602574_crud'
+    );
+}
+?>
 ?>
 <!DOCTYPE html>
 <html lang="en">
