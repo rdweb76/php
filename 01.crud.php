@@ -9,7 +9,7 @@ if ($_SERVER['HTTP_HOST'] == 'localhost') {
     $connection = mysqli_connect(
         'sql304.infinityfree.com',
         'if0_43602574',
-        'YOUR_VPANEL_PASSWORD',
+        'TSl6mqnze8gp4',
         'if0_43602574_crud'
     );
 
