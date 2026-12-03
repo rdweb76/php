@@ -1,7 +1,7 @@
 <?php 
         // connection
     // mysqli_report(MYSQLI_REPORT_OFF);
-    $connection = mysqli_connect('localhost','root','','crud' ) or die("<h1 style='color:red;'>Query Not Connect.</h1>")
+    $connection = mysqli_connect('sql304.infinityfree.com','if0_43602574','TSl6mqnze8gp4','if0_43602574_crud' ) or die("<h1 style='color:red;'>Query Not Connect.</h1>")
 ?>
 <!DOCTYPE html>
 <html lang="en">
