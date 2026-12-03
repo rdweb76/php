@@ -1,15 +1,24 @@
-            <!-- 01.  connection -->
 <?php
+
 if ($_SERVER['HTTP_HOST'] == 'localhost') {
+
     $connection = mysqli_connect('localhost', 'root', '', 'crud');
+
 } else {
+
     $connection = mysqli_connect(
         'sql304.infinityfree.com',
         'if0_43602574',
         'YOUR_VPANEL_PASSWORD',
         'if0_43602574_crud'
     );
+
 }
+
+if (!$connection) {
+    die("Database Connection Failed: " . mysqli_connect_error());
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -17,60 +26,49 @@ if ($_SERVER['HTTP_HOST'] == 'localhost') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crud</title>
+    <title>Crud 3</title>
 </head>
 <body>
-    <div class="create">
-        <h1 class="Heading"></h1>
-        <form action="" method="POST">
-            <label>First Name</label>
-            <input type="text" name="fname">
+    <h1>Form data</h1>
+    <form method="POST">
 
-            <label>Last Name</label>
-            <input type="text" name="lname">
+        <label>Name</label>
+        <input type="text" name="name">
 
-            <label>Phone No</label>
-            <input type="text" name="phone">
+        <label>Last Name</label>
+        <input type="text" name="lname">
 
-            <label>Email : </label>
-            <input type="email" name="email">
+        <label>Phone</label>
+        <input type="text" name="phone">
 
-            <button type="submit" name="save">Save</button>
-        </form>
-    </div>
+        <label>Email</label>
+        <input type="email" name="email">
 
+        <button type="submit" name="Save">Save</button>
+    </form>
 </body>
 </html>
 
-<?php 
+<?php
 
-if(isset($_POST['save'])){
+if(isset($_POST['Save'])){
 
-        // 02 Get Data from FORM
-
-    $fname = $_POST['fname'];
+    $name = $_POST['name'];
     $lname = $_POST['lname'];
     $phone = $_POST['phone'];
     $email = $_POST['email'];
 
-        // 03. readu Query
+    $query = "INSERT INTO data values('$name' , '$lname', '$phone' , '$email')";
 
-    $query = "INSERT INTO data values('$fname' , '$lname' ,'$phone' , '$email')";
-    
+    $querySave = mysqli_query($connection , $query);
 
-        // 04.  Dava save karana
-
-    $data = mysqli_query($connection,$query);
-    
-
-        // 05. Check Data save or not
-
-    if($data){
-        echo "Data Inserted";
+    if($querySave){
+        echo "<h1 style='color:green;'> Data has save Successfully </h1>";
     }
     else{
-        echo "failed";
+        echo "<h1 style='color:red;'>Something Worng</h1>";
     }
+
 }
 
 ?>

@@ -1,19 +1,26 @@
-<?php 
-       
-    // mysqli_report(MYSQLI_REPORT_OFF);
-    
+<?php
+
 if ($_SERVER['HTTP_HOST'] == 'localhost') {
+
     $connection = mysqli_connect('localhost', 'root', '', 'crud');
+
 } else {
+
     $connection = mysqli_connect(
         'sql304.infinityfree.com',
         'if0_43602574',
         'YOUR_VPANEL_PASSWORD',
         'if0_43602574_crud'
     );
+
 }
+
+if (!$connection) {
+    die("Database Connection Failed: " . mysqli_connect_error());
+}
+
 ?>
-?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,38 +32,43 @@ if ($_SERVER['HTTP_HOST'] == 'localhost') {
     <h1>Form data</h1>
     <form method="POST">
 
-        <label >Name</label>
+        <label>Name</label>
         <input type="text" name="name">
 
         <label>Last Name</label>
         <input type="text" name="lname">
 
-        <label >Phone</label>
+        <label>Phone</label>
         <input type="text" name="phone">
 
         <label>Email</label>
         <input type="email" name="email">
+
         <button type="submit" name="Save">Save</button>
     </form>
 </body>
 </html>
-<?php 
-    if(isset($_POST['Save'])){
-        $name = $_POST['name'];
-        $lname = $_POST['lname'];
-        $phone = $_POST['phone'];
-        $email = $_POST['email'];
 
-        $query = "INSERT INTO data values('$name' , '$lname', '$phone' , '$email')";
+<?php
 
-        $querySave = mysqli_query($connection , $query);
-        if($querySave){
-            echo "<h1 style='color:green;'> Data has save Successfully </h1>";
-        }
-        else{
-            echo  "<h1 style='color:red;'>Something Worng</h1>";
-        }
-       
+if(isset($_POST['Save'])){
+
+    $name = $_POST['name'];
+    $lname = $_POST['lname'];
+    $phone = $_POST['phone'];
+    $email = $_POST['email'];
+
+    $query = "INSERT INTO data values('$name' , '$lname', '$phone' , '$email')";
+
+    $querySave = mysqli_query($connection , $query);
+
+    if($querySave){
+        echo "<h1 style='color:green;'> Data has save Successfully </h1>";
     }
+    else{
+        echo "<h1 style='color:red;'>Something Worng</h1>";
+    }
+
+}
 
 ?>
