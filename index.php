@@ -1,9 +1,4 @@
-<?php include("./pages/Connection.php");
-
-echo "<pre>";
-print_r($_POST);
-echo "</pre>";
-?>
+<?php include("./pages/Connection.php");?>
 
             <!-- create Data -->
 
@@ -23,6 +18,8 @@ if(isset($_POST['Save'])){
 
     if($querySave){
         echo "<h1 style='color:green;'> Data has save Successfully </h1>";
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
     }
     else{
         echo "<h1 style='color:red;'>Something Worng</h1>";
@@ -76,7 +73,7 @@ if(isset($_POST['Save'])){
     $show = mysqli_query($connection , $query);
 
     $totle = mysqli_num_rows($show);
-    $arrData = mysqli_fetch_assoc($show);
+    
 
         while($arrData = mysqli_fetch_assoc($show)){
             echo    "<tr>
