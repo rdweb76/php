@@ -12,7 +12,8 @@ if(isset($_POST['Save'])){
     $phone = $_POST['phone'];
     $email = $_POST['email'];
 
-    $query = "INSERT INTO data values('$name' , '$lname', '$phone' , '$email')";
+   $query = "INSERT INTO data (name, lname, phone, email)
+          VALUES ('$name', '$lname', '$phone', '$email')";
 
     $querySave = mysqli_query($connection , $query);
 
