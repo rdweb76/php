@@ -1,4 +1,28 @@
-<?php include("./pages/Connection.php")
+<?php include("./pages/Connection.php")?>
+
+            <!-- create Data -->
+
+<?php
+
+if(isset($_POST['Save'])){
+
+    $name = $_POST['name'];
+    $lname = $_POST['lname'];
+    $phone = $_POST['phone'];
+    $email = $_POST['email'];
+
+    $query = "INSERT INTO data values('$name' , '$lname', '$phone' , '$email')";
+
+    $querySave = mysqli_query($connection , $query);
+
+    if($querySave){
+        echo "<h1 style='color:green;'> Data has save Successfully </h1>";
+    }
+    else{
+        echo "<h1 style='color:red;'>Something Worng</h1>";
+    }
+
+}
 
 ?>
 
@@ -30,31 +54,6 @@
 </body>
 </html>
 
-            <!-- create Data -->
-
-<?php
-
-if(isset($_POST['Save'])){
-
-    $name = $_POST['name'];
-    $lname = $_POST['lname'];
-    $phone = $_POST['phone'];
-    $email = $_POST['email'];
-
-    $query = "INSERT INTO data values('$name' , '$lname', '$phone' , '$email')";
-
-    $querySave = mysqli_query($connection , $query);
-
-    if($querySave){
-        echo "<h1 style='color:green;'> Data has save Successfully </h1>";
-    }
-    else{
-        echo "<h1 style='color:red;'>Something Worng</h1>";
-    }
-
-}
-
-?>
     <h1>Display Data</h1>
             <!-- Display Data -->
     <table border="2">
