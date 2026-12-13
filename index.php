@@ -1,8 +1,14 @@
-<?php include("./pages/Connection.php")?>
+<?php include("./pages/Connection.php");
+
+echo "<pre>";
+print_r($_POST);
+echo "</pre>";
+?>
 
             <!-- create Data -->
 
 <?php
+
 
 if(isset($_POST['Save'])){
 
