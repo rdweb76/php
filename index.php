@@ -80,10 +80,10 @@ if(isset($_POST['Save'])){
 
         while($arrData = mysqli_fetch_assoc($show)){
             echo    "<tr>
-                    <td>".$arrData['First Name']."</td>
-                    <td>".$arrData['Last Name']."</td>
-                    <td>".$arrData['Phone No']."</td>
-                    <td>".$arrData['Email']."</td>
+                    <td>".$arrData['name']."</td>
+                    <td>".$arrData['lname']."</td>
+                    <td>".$arrData['phone']."</td>
+                    <td>".$arrData['email']."</td>
                 </tr>";
             };
     
