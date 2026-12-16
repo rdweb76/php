@@ -41,17 +41,25 @@ if(isset($_POST['Save'])){
     <h1>Create Recoard</h1>
     <form method="POST">
 
-        <label>Name</label>
-        <input type="text" name="name">
+      <h1>
+          <label>Name</label>
+          <input type="text" name="name">
+      </h1>
 
-        <label>Last Name</label>
-        <input type="text" name="lname">
+      <h1>
+          <label>Last Name</label>
+          <input type="text" name="lname">
+      </h1>
 
-        <label>Phone</label>
-        <input type="text" name="phone">
+      <h1>
+          <label>Phone</label>
+          <input type="text" name="phone">
+      </h1>
 
-        <label>Email</label>
-        <input type="email" name="email">
+      <h1>
+          <label>Email</label>
+          <input type="email" name="email">
+      </h1>
 
         <button type="submit" name="Save">Save</button>
     </form>
@@ -60,12 +68,14 @@ if(isset($_POST['Save'])){
 
     <h1>Display Data</h1>
             <!-- Display Data -->
-    <table border="2">
+    <table border="2" cellspacing="4" width="64%">
         <tr>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Phone</th>
-            <th>Email</th>
+            <th width="4%">ID</th>
+            <th width="10%">First Name</th>
+            <th width="12%">Last Name</th>
+            <th width="15%">Phone</th>
+            <th width="18%">Email</th>
+            <th width="15%">Action</th>
         </tr>
     
 
@@ -78,10 +88,14 @@ if(isset($_POST['Save'])){
 
         while($arrData = mysqli_fetch_assoc($show)){
             echo    "<tr>
+                    <td>".$arrData['id']."</td>
                     <td>".$arrData['name']."</td>
                     <td>".$arrData['lname']."</td>
                     <td>".$arrData['phone']."</td>
                     <td>".$arrData['email']."</td>
+                    <td><a href='pages/delete.php?id=".$arrData['id']."'>Delete</a>
+                        <a href='pages/update.php?id=".$arrData['id']."'>Update</a>
+</td>
                 </tr>";
             };
     
